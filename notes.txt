@@ -1,0 +1,109 @@
+react is made up of components`
+
+node_modules file - all the dependencies package installed is put in that file
+
+a component is really just any function in JavaScript that returns some kind of JSX code.
+
+A comonents always start with capital letter.
+
+to return an element in jsx it should have a parent element like <></>(this is called fragment) or <div></div> then inside is the js + html code.
+
+What is component from component library?
+
+another great thing about react is u can use components that other people built.
+
+when building a project, first thing to ask is 
+
+What type of component do i need?
+
+
+best practice is separate folders like
+services/api
+components 
+styles
+
+
+in react class is a reserve keyword in javascript, instead we should use className so we dont get any conflicts.
+
+default export
+
+sa component e export pa ang function or component like
+
+export default componentname;
+
+https://prnt.sc/96s8VXyd9sYY
+
+
+ and named export
+
+ sa component is nakaexport na daan ang function
+
+ like 
+ export function componentname() .... 
+
+ https://prnt.sc/WFVS_ktUq1sm
+
+
+
+mas prefer nato ang default export.
+
+
+
+very common u'll see in react is 
+
+Conditional Rendering
+
+
+
+State - is something where once it's updated, the component will change and re-render itself to show the new state.
+
+
+alert() - is helpfull to test your code if it's functioning right
+
+When a state change occurs, the entire components is reran or re-rendered
+
+To navigate in pages in react we need REACT ROUTER and we need to install that
+
+npm install react-router-dom
+
+
+
+it's usually a good practice to create a separate file that contains all of your API calls so that you can keep all the networking operations of your API calls so that you can keep all the networking operations or stuff related to the API in a separate file and find it easily.
+
+useEffect - allows you to add side effects to your functions or to your components and define when they should run
+
+common practice: when your loading something from an API, you set up 2 variables or State
+one to store the "loading state"
+one to store any potential error
+
+sample:
+   const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const loadPopularMovies = async () => {
+      try {
+        const popularMovies = await getPopularMovies();
+        setMovies(popularMovies);
+      } catch (err) {
+        console.log(err);
+        setError("Failed to load movies...");
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadPopularMovies()
+  }, []);
+
+
+  local storage
+  React Context
+  prop drilling - to allow states to pass in different pages trhough props your rendering is know as context.
+
+
+  A context - will allow state to be globally available to anything that's within the provided context
+
+
+  Children is a reserved prop when you write a component and children is anything that's inside of the component that you rendered
+
+  local storage - allow us to store values directly within our browser
